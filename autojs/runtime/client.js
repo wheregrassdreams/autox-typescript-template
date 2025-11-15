@@ -23,7 +23,7 @@ var wsObj = null;
 function reportError(tag, err) {
     try {
         const msg = {
-            type: "log",
+            type: "script.log",
             deviceId: DEVICE_ID,
             payload: `[ERROR:${tag}] ${err}`
         };
@@ -60,7 +60,7 @@ try {
 function sendLog(msg) {
     try {
         wsObj && wsObj.send(JSON.stringify({
-            type: "log",
+            type: "script.log",
             deviceId: DEVICE_ID,
             payload: String(msg)
         }));

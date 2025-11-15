@@ -69,7 +69,7 @@ async function main() {
   ws.on("message", (msg) => {
     const data = JSON.parse(msg);
 
-    if (data.type === "log") {
+    if (data.type === "script.log") {
       console.log("[DEVICE LOG]", data.payload);
     }
 
