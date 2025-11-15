@@ -5,7 +5,7 @@
   "description": "TypeScript starter that bundles AutoX runtime definitions.",
   "scripts": {
     "build": "esbuild src/index.ts --bundle --target=es5 --format=esm --outdir=dist --platform=neutral",
-    "autojs:start": "node scripts/start-server.js",
+    "autojs:connect": "node scripts/connect.js",
     "autojs:run": "node scripts/run-remote.js"
   },
   "devDependencies": {
