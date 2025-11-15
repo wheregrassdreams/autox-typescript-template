@@ -1,0 +1,26 @@
+{
+  "default_device": "localhost:5555",
+  "devices": {
+    "localhost:5555": {
+      "name": "Local Android Device",
+      "type": "emulator",
+      "autoxjs": {
+        "package": "org.autojs.autoxjs.v7",
+        "activity": "org.autojs.autojs.external.open.OpenIntentActivity",
+        "run_activity": "org.autojs.autojs.external.open.RunIntentActivity",
+        "script_path": "/sdcard/autoxjs/",
+        "broadcast_action": "org.autojs.autojs.action.script",
+        "execution_methods": [
+          "run_intent",
+          "intent_view",
+          "broadcast"
+        ]
+      }
+    }
+  },
+  "deployment": {
+    "retry_count": 3,
+    "timeout": 10000,
+    "verify_install": true
+  }
+}
