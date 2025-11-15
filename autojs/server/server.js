@@ -56,7 +56,7 @@ wss.on("connection", (ws, req) => {
     }
 
     if (!connectionType) {
-      if (data.type === "client_online" && data.deviceId) {
+        if (data.type === "client_online" && data.deviceId) {
         connectionType = "device";
         clearTimeout(timeout);
         clientId = data.deviceId || genId();
@@ -70,7 +70,7 @@ wss.on("connection", (ws, req) => {
         });
         console.log("[SERVER] Device identified:", clientId);
         send(clientId, { type: "request_status" });
-      } else if (data.type === "cli_online") {
+      } else if (data.type === "cli.connect") {
         connectionType = "cli";
         cliClients.add(ws);
         ws.on("close", () => cliClients.delete(ws));
@@ -82,7 +82,7 @@ wss.on("connection", (ws, req) => {
     }
 
     if (connectionType === "cli") {
-      if (data.type === "run_remote") {
+        if (data.type === "script.execute") {
         const target = data.device;
         const dev = devices.get(target);
         if (!target || !dev || !dev.ws) {
@@ -90,7 +90,7 @@ wss.on("connection", (ws, req) => {
           return;
         }
         send(target, {
-          type: "command",
+          type: "script.execute",
           payload: { script: data.script }
         });
       }
@@ -107,19 +107,19 @@ wss.on("connection", (ws, req) => {
         dev.status = { ...dev.status, ...data };
         break;
 
-      case "log":
+      case "script.log":
         console.log(`[${clientId}]`, data.payload);
         broadcastToCLIs({
-          type: "log",
+          type: "script.log",
           device: clientId,
           payload: data.payload
         });
         break;
 
-      case "script_result":
-        console.log(`[RESULT][${clientId}]`, data.payload);
+      case "script.done":
+        console.log(`[RESULT][${clientId}]`, data.payload, data.error ? `(error: ${data.error})` : "");
         broadcastToCLIs({
-          type: "script_result",
+          type: "script.done",
           device: clientId,
           payload: data.payload,
           error: data.error

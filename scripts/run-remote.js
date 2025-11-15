@@ -34,24 +34,32 @@ async function main() {
   const defaultDevice = config.default_device;
   const deviceArg = parseOption(args, "--device");
   const device = deviceArg || defaultDevice;
-  const script = entry || path.join(process.cwd(), "dist", "index.js");
+  const evalCode = parseOption(args, "--eval");
+  const useEval = typeof evalCode === "string";
+  const script = useEval ? evalCode : (entry || path.join(process.cwd(), "dist", "index.js"));
 
   if (!device) {
     throw new Error("No Auto.js device configured and none supplied via --device");
   }
 
-  console.log(`[RUN] bubbling bundle for ${script} -> ws://127.0.0.1:8889`);
-  const scriptCode = await bundleScript(script);
+  let scriptCode;
+  if (useEval) {
+    console.log(`[RUN] sending eval snippet to ws://127.0.0.1:8889`);
+    scriptCode = script;
+  } else {
+    console.log(`[RUN] bubbling bundle for ${script} -> ws://127.0.0.1:8889`);
+    scriptCode = await bundleScript(script);
+  }
 
   const ws = new WebSocket("ws://127.0.0.1:8889");
 
   ws.on("open", () => {
     console.log("[RUN] connected, sending handshake");
-    ws.send(JSON.stringify({ type: "cli_online" }));
+    ws.send(JSON.stringify({ type: "cli.connect" }));
     console.log("[RUN] uploading script");
     ws.send(
       JSON.stringify({
-        type: "run_remote",
+        type: "script.execute",
         device,
         script: scriptCode
       })
@@ -65,7 +73,7 @@ async function main() {
       console.log("[DEVICE LOG]", data.payload);
     }
 
-    if (data.type === "script_result") {
+    if (data.type === "script.done") {
       if (data.error) {
         console.error("[DEVICE ERROR]", data.error);
         process.exit(1);

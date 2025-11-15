@@ -123,15 +123,16 @@ var listener = new WebSocketListener({
         return;
     }
 
-    // Only handle commands
-        if (data.type === "command") {
-            let output = null;
+        // Only handle commands
+        if (data.type === "script.execute") {
+            let result = null;
+            let error = null;
 
             // --- create a sandbox print that ONLY sends logs from eval ---
             const sandboxPrint = (msg) => {
                 try {
                     webSocket.send(JSON.stringify({
-                        type: "log",
+                        type: "script.log",
                         deviceId: DEVICE_ID,
                         payload: String(msg)
                     }));
@@ -157,17 +158,18 @@ ${data.payload.script}
 }) (sandboxPrint, sandboxConsole);
 `;
 
-                output = eval(wrapped);
+                result = eval(wrapped);
 
             } catch (e) {
-                output = { error: e.toString() };
+                error = e.toString();
             }
 
             // return result
             webSocket.send(JSON.stringify({
-                type: "script_result",
+                type: "script.done",
                 deviceId: DEVICE_ID,
-                payload: output
+                payload: result,
+                error
             }));
 
             return;
