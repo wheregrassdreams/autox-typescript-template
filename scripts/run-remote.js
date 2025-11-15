@@ -29,7 +29,7 @@ async function bundleScript(entry) {
 
 async function main() {
   const { args, entry } = resolveArgs();
-  const configPath = path.join(__dirname, "../autojs/device.json");
+  const configPath = path.join(__dirname, "../device.json");
   const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
   const defaultDevice = config.default_device;
   const deviceArg = parseOption(args, "--device");

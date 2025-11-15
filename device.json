@@ -6,15 +6,8 @@
       "type": "emulator",
       "autoxjs": {
         "package": "org.autojs.autoxjs.v7",
-        "activity": "org.autojs.autojs.external.open.OpenIntentActivity",
-        "run_activity": "org.autojs.autojs.external.open.RunIntentActivity",
         "script_path": "/sdcard/autoxjs/",
-        "broadcast_action": "org.autojs.autojs.action.script",
-        "execution_methods": [
-          "run_intent",
-          "intent_view",
-          "broadcast"
-        ]
+        "broadcast_action": "org.autojs.autojs.action.script"
       }
     }
   },

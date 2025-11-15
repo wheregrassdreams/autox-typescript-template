@@ -4,7 +4,7 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const configPath = path.join(__dirname, "../device.json");
+const configPath = path.join(__dirname, "../..device.json");
 const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
 const defaultDevice = config.default_device;
 const deviceArg = process.argv.find((x) => x.startsWith("--device="))?.split("=")[1];
@@ -25,13 +25,14 @@ const defaultScriptDir = "/sdcard/autoxjs/";
 const scriptDir = autoxConfig?.script_path || defaultScriptDir;
 
 const packageName = autoxConfig?.package || "org.autojs.autojs";
-const runActivityRaw = autoxConfig?.run_activity;
-const defaultRunActivity = "org.autojs.autojs/.external.open.RunIntentActivity";
-const runActivity = runActivityRaw
-  ? runActivityRaw.includes("/")
-    ? runActivityRaw
-    : `${packageName}/${runActivityRaw}`
-  : defaultRunActivity;
+// const runActivityRaw = autoxConfig?.run_activity;
+// const defaultRunActivity = "org.autojs.autojs/.external.open.RunIntentActivity";
+const runActivity = "org.autojs.autojs/.external.open.RunIntentActivity";
+// const runActivity = runActivityRaw
+//   ? runActivityRaw.includes("/")
+//     ? runActivityRaw
+//     : `${packageName}/${runActivityRaw}`
+//   : defaultRunActivity;
 
 // build bundle
 const tmpDir = path.join(process.cwd(), ".tmp");

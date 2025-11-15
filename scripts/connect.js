@@ -22,7 +22,7 @@ function parseOption(name) {
 }
 
 async function main() {
-  const configPath = path.join(__dirname, "../autojs/device.json");
+  const configPath = path.join(__dirname, "../device.json");
   const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
   const defaultDevice = config.default_device;
   const deviceArg = parseOption("--device");
