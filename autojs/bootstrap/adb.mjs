@@ -4,7 +4,7 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const configPath = path.join(__dirname, "../..device.json");
+const configPath = path.join(__dirname, "../device.json");
 const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
 const defaultDevice = config.default_device;
 const deviceArg = process.argv.find((x) => x.startsWith("--device="))?.split("=")[1];
